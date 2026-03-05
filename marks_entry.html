@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Student Marks Table</title>
+</head>
+
+<body>
+
+<h2>Student Marks Entry</h2>
+
+<!-- ================= FORM ================= -->
+<input type="text" id="studentName" placeholder="Enter Student Name">
+
+<input type="number" id="sub1" placeholder="Subject 1 Marks">
+
+<input type="number" id="sub2" placeholder="Subject 2 Marks">
+
+<input type="number" id="sub3" placeholder="Subject 3 Marks">
+
+<button id="saveBtn">Save</button>
+
+
+<br><br>
+
+
+<!-- ================= TABLE ================= -->
+<table border="1" cellpadding="10">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Student Name</th>
+            <th>Subject 1</th>
+            <th>Subject 2</th>
+            <th>Subject 3</th>
+        </tr>
+    </thead>
+
+    <tbody id="studentTableBody">
+        <!-- Rows will be added dynamically -->
+    </tbody>
+
+</table>
+
+
+<script>
+
+
+// ================= AUTO INCREMENT ID =================
+let currentId = 1;
+
+
+// ================= BUTTON EVENT =================
+document.getElementById("saveBtn").addEventListener("click", function () {
+
+    // -------- Get input values --------
+    let name = document.getElementById("studentName").value;
+    let sub1 = document.getElementById("sub1").value;
+    let sub2 = document.getElementById("sub2").value;
+    let sub3 = document.getElementById("sub3").value;
+
+
+    // -------- Basic Validation --------
+    if (name === "" || sub1 === "" || sub2 === "" || sub3 === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+
+    // -------- Get table body --------
+    let tableBody = document.getElementById("studentTableBody");
+
+
+    // -------- Create table row --------
+    let row = document.createElement("tr");
+
+
+    // -------- Create table cells --------
+    let idCell = document.createElement("td");
+    let nameCell = document.createElement("td");
+    let sub1Cell = document.createElement("td");
+    let sub2Cell = document.createElement("td");
+    let sub3Cell = document.createElement("td");
+
+
+    // -------- Insert values --------
+    idCell.textContent = currentId;
+    nameCell.textContent = name;
+    sub1Cell.textContent = sub1;
+    sub2Cell.textContent = sub2;
+    sub3Cell.textContent = sub3;
+
+
+    // -------- Append cells to row --------
+    row.appendChild(idCell);
+    row.appendChild(nameCell);
+    row.appendChild(sub1Cell);
+    row.appendChild(sub2Cell);
+    row.appendChild(sub3Cell);
+
+
+    // -------- Append row to table --------
+    tableBody.appendChild(row);
+
+
+    // -------- Increase ID --------
+    currentId++;
+
+
+    // -------- Clear form inputs --------
+    document.getElementById("studentName").value = "";
+    document.getElementById("sub1").value = "";
+    document.getElementById("sub2").value = "";
+    document.getElementById("sub3").value = "";
+
+});
+
+</script>
+
+
+</body>
+</html>
